@@ -98,8 +98,28 @@ def e(self, op):
 
 LazyBuffer.e = e
 
-# Step 8 - lazybuffer_binary_e (not yet solved)
-# TODO: implement
+# Step 8 - lazybuffer_binary_e
+def lazybuffer_binary_e(self, op, other):
+    # TODO: apply a binary elementwise op between two LazyBuffers, return a new LazyBuffer
+    op_name = op.name
+
+    match op_name:
+        case "ADD":
+            out = self._np + other._np
+        case "SUB":
+            out = self._np - other._np
+        case "MUL":
+            out = self._np * other._np
+        case "DIV":
+            out = self._np / other._np
+        case "CMPLT":
+            out = (self._np < other._np).astype(self._np.dtype)
+        case "MAX":
+            out = np.maximum(self._np, other._np)
+        case _:
+            raise ValueError("Unknown binary op")
+    
+    return LazyBuffer(out)
 
 # Step 9 - lazybuffer_r (not yet solved)
 # TODO: implement
