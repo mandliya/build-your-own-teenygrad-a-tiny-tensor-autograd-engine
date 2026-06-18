@@ -1,0 +1,253 @@
+"""
+Build Your Own teenygrad: A Tiny Tensor Autograd Engine
+
+Assembled from your step-by-step solutions.
+"""
+
+import numpy as np
+
+# Step 1 - prod
+import math
+
+def prod(shape):
+    # TODO: Multiply together the elements of a shape tuple to get the total number of elements.
+    return math.prod(shape)
+
+# Step 2 - argsort
+def argsort(values):
+    # TODO: Return the indices that would sort values in ascending order.
+    return sorted(range(len(values)), key=values.__getitem__)
+
+# Step 3 - make_op_enums
+from enum import Enum, auto
+
+def make_op_enums():
+    # TODO: create four enum classes naming every supported operation kind
+    unary_ops = Enum('UnaryOps', [
+        ('NEG', auto()), 
+        ('RELU', auto()), 
+        ('LOG', auto()),
+        ('EXP', auto()),
+        ('SQRT', auto()),
+        ('SIGMOID', auto())
+    ])
+
+    binary_ops = Enum('BinaryOps', [
+        ('ADD', auto()),
+        ('SUB', auto()),
+        ('MUL', auto()),
+        ('DIV', auto()),
+        ('CMPLT', auto()),
+        ('MAX', auto())        
+    ])
+
+    reduce_ops = Enum('ReduceOps', [
+        ('SUM', auto()),
+        ('MAX', auto())
+    ])
+
+    movement_ops = Enum('MovementOps', [
+        ('RESHAPE', auto()),
+        ('EXPAND', auto()),
+        ('PERMUTE', auto())
+    ])
+    return unary_ops, binary_ops, reduce_ops, movement_ops
+
+# Step 4 - LazyBuffer
+class LazyBuffer:
+    def __init__(self, np_array):
+        # TODO: wrap np_array as an ndarray and expose shape and dtype
+        self._np = np.asarray(np_array)
+        self.shape = self._np.shape
+        self.dtype = self._np.dtype
+
+# Step 5 - lazybuffer_const
+def const(value, shape):
+    # TODO: Create a new LazyBuffer of the given shape filled with a constant value.
+    return LazyBuffer(np.full(shape, value, dtype=np.float32))
+LazyBuffer.const = staticmethod(const)
+
+# Step 6 - rand
+def rand(shape, seed=None):
+    # TODO: return a LazyBuffer of uniform random floats in [0, 1) with given shape
+    rng = np.random.default_rng(seed=seed)
+    return LazyBuffer(rng.random(size=shape, dtype=np.float32))
+
+# Step 7 - lazybuffer_unary_e
+def e(self, op):
+    # TODO: apply a unary elementwise op (NEG, RELU, LOG, EXP, SQRT, SIGMOID)
+    op_name = op.name
+    x = self._np
+    match op_name:
+        case "NEG":
+            out = -x
+        case "RELU":
+            out = np.maximum(x, 0)
+        case "LOG":
+            out = np.log(x)
+        case "EXP":
+            out = np.exp(x)
+        case "SQRT":
+            out = np.sqrt(x)
+        case "SIGMOID":
+            out = 1 / (1 + np.exp(-x))
+        case _:
+            raise ValueError("unknown unary operation")
+    return LazyBuffer(out)
+
+
+LazyBuffer.e = e
+
+# Step 8 - lazybuffer_binary_e (not yet solved)
+# TODO: implement
+
+# Step 9 - lazybuffer_r (not yet solved)
+# TODO: implement
+
+# Step 10 - lazybuffer_reshape (not yet solved)
+# TODO: implement
+
+# Step 11 - lazybuffer_expand (not yet solved)
+# TODO: implement
+
+# Step 12 - lazybuffer_permute (not yet solved)
+# TODO: implement
+
+# Step 13 - Function (not yet solved)
+# TODO: implement
+
+# Step 14 - function_forward_backward_stubs (not yet solved)
+# TODO: implement
+
+# Step 15 - apply (not yet solved)
+# TODO: implement
+
+# Step 16 - Neg (not yet solved)
+# TODO: implement
+
+# Step 17 - Relu (not yet solved)
+# TODO: implement
+
+# Step 18 - Log (not yet solved)
+# TODO: implement
+
+# Step 19 - Exp (not yet solved)
+# TODO: implement
+
+# Step 20 - Sqrt (not yet solved)
+# TODO: implement
+
+# Step 21 - Sigmoid (not yet solved)
+# TODO: implement
+
+# Step 22 - Add (not yet solved)
+# TODO: implement
+
+# Step 23 - Sub (not yet solved)
+# TODO: implement
+
+# Step 24 - Mul (not yet solved)
+# TODO: implement
+
+# Step 25 - Div (not yet solved)
+# TODO: implement
+
+# Step 26 - sum_function_forward (not yet solved)
+# TODO: implement
+
+# Step 27 - sum_function_backward (not yet solved)
+# TODO: implement
+
+# Step 28 - max_function_forward (not yet solved)
+# TODO: implement
+
+# Step 29 - max_function_backward (not yet solved)
+# TODO: implement
+
+# Step 30 - Reshape (not yet solved)
+# TODO: implement
+
+# Step 31 - expand_function_forward (not yet solved)
+# TODO: implement
+
+# Step 32 - expand_function_backward (not yet solved)
+# TODO: implement
+
+# Step 33 - permute_function_forward_backward (not yet solved)
+# TODO: implement
+
+# Step 34 - Tensor (not yet solved)
+# TODO: implement
+
+# Step 35 - tensor_from_data (not yet solved)
+# TODO: implement
+
+# Step 36 - tensor_creation_helpers (not yet solved)
+# TODO: implement
+
+# Step 37 - tensor_randn (not yet solved)
+# TODO: implement
+
+# Step 38 - build_topological_order (not yet solved)
+# TODO: implement
+
+# Step 39 - tensor_backward (not yet solved)
+# TODO: implement
+
+# Step 40 - bind_unary_tensor_methods (not yet solved)
+# TODO: implement
+
+# Step 41 - broadcasted (not yet solved)
+# TODO: implement
+
+# Step 42 - bind_binary_tensor_methods (not yet solved)
+# TODO: implement
+
+# Step 43 - bind_movement_tensor_methods (not yet solved)
+# TODO: implement
+
+# Step 44 - bind_reduce_tensor_methods (not yet solved)
+# TODO: implement
+
+# Step 45 - tensor_mean (not yet solved)
+# TODO: implement
+
+# Step 46 - tensor_transpose (not yet solved)
+# TODO: implement
+
+# Step 47 - tensor_matmul_2d (not yet solved)
+# TODO: implement
+
+# Step 48 - tensor_softmax (not yet solved)
+# TODO: implement
+
+# Step 49 - tensor_log_softmax (not yet solved)
+# TODO: implement
+
+# Step 50 - sparse_categorical_cross_entropy (not yet solved)
+# TODO: implement
+
+# Step 51 - Linear (not yet solved)
+# TODO: implement
+
+# Step 52 - MLP (not yet solved)
+# TODO: implement
+
+# Step 53 - sgd_step (not yet solved)
+# TODO: implement
+
+# Step 54 - zero_grad (not yet solved)
+# TODO: implement
+
+# Step 55 - make_toy_digit_dataset (not yet solved)
+# TODO: implement
+
+# Step 56 - accuracy (not yet solved)
+# TODO: implement
+
+# Step 57 - train_mlp (not yet solved)
+# TODO: implement
+
+# Step 58 - evaluate_mlp (not yet solved)
+# TODO: implement
+
